@@ -59,7 +59,6 @@ class AccommodationsTable extends Table
             'modified_on' => 'always'
         ]]]);
     }
-
     /**
      * Default validation rules.
      *
@@ -110,7 +109,6 @@ class AccommodationsTable extends Table
 
         return $validator;
     }
-
     /**
      * Returns a rules checker object that will be used for validating
      * application integrity.

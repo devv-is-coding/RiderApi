@@ -1,0 +1,36 @@
+<?php
+declare(strict_types=1);
+
+use Migrations\BaseSeed;
+
+/**
+ * Cities seed.
+ */
+class CitiesSeed extends BaseSeed
+{
+    /**
+     * Run Method.
+     *
+     * Write your database seeder using this method.
+     *
+     * More information on writing seeds is available here:
+     * https://book.cakephp.org/migrations/4/en/seeding.html
+     *
+     * @return void
+     */
+    public function run(): void
+    {
+        $now = date('Y-m-d H:i:s');
+        $data = [
+            ['name' => 'Dumaguete City', 'code' => 'DGTE', 'postal_code' => '6200'],
+            ['name' => 'Bais City', 'code' => 'BAIS', 'postal_code' => '6206'],
+            ['name' => 'Canlaon City', 'code' => 'CNLA', 'postal_code' => '6223'],
+            ['name' => 'Guihulngan City', 'code' => 'GHNG', 'postal_code' => '6214'],
+            ['name' => 'Tanjay City', 'code' => 'TNJY', 'postal_code' => '6204'],
+            ['name' => 'Bayawan City', 'code' => 'BAYW', 'postal_code' => '6221']
+        ];
+
+        $table = $this->table('cities');
+        $table->insert($data)->save();
+    }
+}

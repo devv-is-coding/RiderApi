@@ -41,7 +41,7 @@ class CitiesTable extends Table
         parent::initialize($config);
 
         $this->setTable('cities');
-        $this->setDisplayField('city_name');
+        $this->setDisplayField('name');
         $this->setPrimaryKey('id');
 
         $this->hasMany('Riders', [
@@ -67,17 +67,25 @@ class CitiesTable extends Table
     public function validationDefault(Validator $validator): Validator
     {
         $validator
-            ->scalar('city_name')
-            ->maxLength('city_name', 255)
-            ->requirePresence('city_name', 'create')
-            ->notEmptyString('city_name');
+            ->scalar('name')
+            ->maxLength('name', 255)
+            ->requirePresence('name', 'create')
+            ->notEmptyString('name');
 
         $validator
-            ->integer('city_code')
-            ->requirePresence('city_code', 'create')
-            ->notEmptyString('city_code');
+            ->scalar('code')
+            ->maxLength('code', 255)
+            ->requirePresence('code', 'create')
+            ->notEmptyString('code');
 
         $validator
+            ->scalar('postal_code')
+            ->maxLength('postal_code', 10)
+            ->requirePresence('postal_code', 'create')
+            ->notEmptyString('postal_code');
+
+        $validator
+        
             ->dateTime('created_on')
             ->notEmptyDateTime('created_on');
 
