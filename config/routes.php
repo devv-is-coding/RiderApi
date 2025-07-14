@@ -8,7 +8,7 @@ use App\Middleware\TokenAuthMiddleware;
 $routes->scope('/api', ['prefix' => 'Api'], function (RouteBuilder $builder) {
     $builder->setExtensions(['json']);
 
-    // 🔓 Public routes (no token middleware)
+    //  Public routes (no token middleware)
     $builder->connect('/login', [
         'controller' => 'Auth',
         'action'     => 'login',
@@ -21,7 +21,7 @@ $routes->scope('/api', ['prefix' => 'Api'], function (RouteBuilder $builder) {
     ]);
 });
 
-// 🔐 Protected routes (with token middleware)
+//  Protected routes (with token middleware)
 $routes->scope('/api', ['prefix' => 'Api'], function (RouteBuilder $builder) {
     $builder->setExtensions(['json']);
 
