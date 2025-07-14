@@ -61,7 +61,6 @@ class EventsTable extends Table
             'modified_on' => 'always'
         ]]]);
     }
-
     /**
      * Default validation rules.
      *

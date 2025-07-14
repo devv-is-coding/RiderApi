@@ -9,8 +9,9 @@ use Cake\ORM\Entity;
  * City Entity
  *
  * @property int $id
- * @property string $city_name
- * @property int $city_code
+ * @property string $name
+ * @property string $code
+ * @property int $postal_code
  * @property \Cake\I18n\DateTime $created_on
  * @property \Cake\I18n\DateTime $modified_on
  * @property \Cake\I18n\DateTime|null $deleted_on
@@ -30,8 +31,9 @@ class City extends Entity
      * @var array<string, bool>
      */
     protected array $_accessible = [
-        'city_name' => true,
-        'city_code' => true,
+        'name' => true,
+        'code' => true,
+        'postal_code' => true,
         'created_on' => true,
         'modified_on' => true,
         'deleted_on' => true,

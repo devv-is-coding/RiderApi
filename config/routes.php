@@ -39,5 +39,34 @@ $routes->scope('/api', ['prefix' => 'Api'], function (RouteBuilder $builder) {
         '_namespace' => 'App\Controller\Api',
     ]);
 
+    // Rider routes
+    $builder->connect('/riders', [
+        'controller' => 'Rider',
+        'action' => 'index',
+        '_namespace' => 'App\Controller\Api',
+    ]);
+    $builder->connect('/riders/view/:id', [
+        'controller' => 'Rider',
+        'action' => 'view',
+        '_namespace' => 'App\Controller\Api',
+    ])->setPass(['id']);
+
+    $builder->connect('/riders/add', [
+        'controller' => 'Rider',
+        'action' => 'add',
+        '_namespace' => 'App\Controller\Api',
+    ]);
+    $builder->connect('/riders/edit/:id', [
+        'controller' => 'Rider',
+        'action' => 'edit',
+        '_namespace' => 'App\Controller\Api',
+    ])->setPass(['id']);
+
+    $builder->connect('/riders/delete/:id', [
+        'controller' => 'Rider',
+        'action' => 'delete',
+        '_namespace' => 'App\Controller\Api',
+    ])->setPass(['id']);
+
     $builder->fallbacks(DashedRoute::class);
 });
