@@ -58,12 +58,12 @@ class AuthController extends AppController
         }
 
         return $this->response
-            ->withType('application/json')
-            ->withStringBody(json_encode([
+                ->withType('application/json')
+                ->withStringBody(json_encode([
                 'status'  => true,
                 'message' => 'User registered successfully.',
                 'user_id' => $user->id
-            ]));    
+                ]));    
     }
 
     //Login user

@@ -1,35 +1,8 @@
 <?php
 declare(strict_types=1);
 
-/**
- * CakePHP(tm) : Rapid Development Framework (https://cakephp.org)
- * Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
- *
- * Licensed under The MIT License
- * For full copyright and license information, please see the LICENSE.txt
- * Redistributions of files must retain the above copyright notice.
- *
- * @copyright     Copyright (c) Cake Software Foundation, Inc. (https://cakefoundation.org)
- * @link          https://cakephp.org CakePHP(tm) Project
- * @since         0.10.8
- * @license       https://opensource.org/licenses/mit-license.php MIT License
- */
-
-/*
- * This file is loaded by your src/Application.php bootstrap method.
- * Feel free to extend/extract parts of the bootstrap process into your own files
- * to suit your needs/preferences.
- */
-
-/*
- * Configure paths required to find CakePHP + general filepath constants
- */
 require __DIR__ . DIRECTORY_SEPARATOR . 'paths.php';
 
-/*
- * Bootstrap CakePHP
- * Currently all this does is initialize the router (without loading your routes)
- */
 require CORE_PATH . 'config' . DS . 'bootstrap.php';
 
 use Cake\Cache\Cache;
@@ -45,9 +18,6 @@ use Cake\Mailer\TransportFactory;
 use Cake\Routing\Router;
 use Cake\Utility\Security;
 
-/*
- * Load global functions for collections, translations, debugging etc.
- */
 require CAKE . 'functions.php';
 
 /*
