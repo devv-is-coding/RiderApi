@@ -67,5 +67,6 @@ $routes->scope('/api', ['prefix' => 'Api'], function (RouteBuilder $builder) {
         'action' => 'delete',
         '_namespace' => 'App\Controller\Api',
     ])->setPass(['id']);
+    
     $builder->fallbacks(DashedRoute::class);
 });
