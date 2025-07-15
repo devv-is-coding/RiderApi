@@ -60,13 +60,13 @@ $routes->scope('/api', ['prefix' => 'Api'], function (RouteBuilder $builder) {
         'controller' => 'Rider',
         'action' => 'edit',
         '_namespace' => 'App\Controller\Api',
-    ])->setPass(['id']);
+    ])->setPass(['id'])->setPatterns(['id' => '\d+']);
 
     $builder->connect('/riders/delete/:id', [
         'controller' => 'Rider',
         'action' => 'delete',
         '_namespace' => 'App\Controller\Api',
     ])->setPass(['id']);
-
+    
     $builder->fallbacks(DashedRoute::class);
 });

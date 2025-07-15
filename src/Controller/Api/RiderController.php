@@ -6,6 +6,9 @@ namespace App\Controller\Api;
 use App\Controller\AppController; 
 use Cake\Datasource\Exception\RecordNotFoundException;
 use Cake\I18n\FrozenTime;
+use App\Model\Table\RidersTable;
+use Cake\Http\Exception\NotFoundException;
+use Cake\Http\Exception\BadRequestException;
 
 /**
  * Rider Controller
@@ -18,9 +21,18 @@ class RiderController extends AppController
      *
      * @return \Cake\Http\Response|null|void Renders view
      */
-    public function index()
+    protected RidersTable $Riders;
+    public function initialize(): void
     {
-        $query = $this->Rider->find()->where(['is_deleted' => false]);
+        parent::initialize();
+
+         $this->Riders = $this->fetchTable('Riders');
+         $this->loadComponent('Flash');
+    }
+
+     public function index()
+    {
+        $query = $this->Riders->find()->where(['is_deleted' => false]);
         $rider = $this->paginate($query);
 
         $this->set(compact('rider'));
@@ -43,16 +55,36 @@ class RiderController extends AppController
      */
     public function view($id = null)
     {
-        $rider = $this->Rider->get($id, contain: []);
+        $this->disableAutoRender();
 
-        if ($rider->is_deleted) {
+        if (!$id) {
             return $this->jsonResponse([
                 'status' => false,
-                'message' => 'Rider has been deleted.'
-            ], 410);
+                'message' => 'Rider ID is required.'
+            ], 400);
         }
 
-        $this->set(compact('rider'));
+        try {
+            $rider = $this->Riders->get($id, ['contain' => []]);
+
+            if ($rider->is_deleted) {
+                return $this->jsonResponse([
+                    'status' => false,
+                    'message' => 'Rider has been deleted.'
+                ], 410);
+            }
+
+            return $this->jsonResponse([
+                'status' => true,
+                'data' => $rider
+            ]);
+
+        } catch (RecordNotFoundException $e) {
+            return $this->jsonResponse([
+                'status' => false,
+                'message' => 'Rider not found.'
+            ], 404);
+        }
     }
 
 
@@ -64,15 +96,15 @@ class RiderController extends AppController
     public function add()
     {
         $this->disableAutoRender();
-        $rider = $this->Rider->newEmptyEntity();
+        $rider = $this->Riders->newEmptyEntity();
 
         if ($this->request->is('post')) {
             $data = $this->request->getData();
             $data['is_active'] = true;
 
-            $rider = $this->Rider->patchEntity($rider, $data);  
+            $rider = $this->Riders->patchEntity($rider, $data);  
 
-            if ($this->Rider->save($rider)) {
+            if ($this->Riders->save($rider)) {
                 return $this->jsonResponse([
                     'status' => true,
                     'message' => 'The rider has been saved.',
@@ -101,40 +133,54 @@ class RiderController extends AppController
      */
     public function edit($id = null)
     {
-        $this->viewBuilder()->disableAutoRender();
-        $rider = $this->Rider->get($id, ['contain' => []]);
+        $this->disableAutoRender();
 
-        if ($rider->is_deleted) {
+        if (!$id) {
             return $this->jsonResponse([
-            'status' => false,
-            'message' => 'Cannot edit a deleted rider.'
-            ], 410); // 410 Gone
+                'status' => false,
+                'message' => 'Rider ID is required.'
+            ], 400);
         }
 
-        if ($this->request->is(['patch', 'post', 'put'])) {
-            $rider = $this->Rider->patchEntity($rider, $this->request->getData());
+        try {
+            $rider = $this->Riders->get($id, ['contain' => []]);
 
-            if ($this->Rider->save($rider)) {
+            if ($rider->is_deleted) {
                 return $this->jsonResponse([
-                    'status' => true,
-                    'message' => 'The rider has been updated.',
-                    'rider_id' => $rider->id
-                ]);
+                    'status' => false,
+                    'message' => 'Cannot edit a deleted rider.'
+                ], 410);
+            }
+
+            if ($this->request->is(['patch', 'post', 'put'])) {
+                $rider = $this->Riders->patchEntity($rider, $this->request->getData());
+
+                if ($this->Riders->save($rider)) {
+                    return $this->jsonResponse([
+                        'status' => true,
+                        'message' => 'The rider has been updated.',
+                        'rider_id' => $rider->id
+                    ]);
+                }
+
+                return $this->jsonResponse([
+                    'status' => false,
+                    'message' => 'Failed to update rider.',
+                    'errors' => $rider->getErrors()
+                ], 400);
             }
 
             return $this->jsonResponse([
                 'status' => false,
-                'message' => 'Failed to update rider.',
-                'errors' => $rider->getErrors()
-            ], 400);
-        }
-
-         return $this->jsonResponse([
-                'status' => false,
-                'message' => 'Method not allowed',
+                'message' => 'Method not allowed'
             ], 405);
+        } catch (RecordNotFoundException $e) {
+            return $this->jsonResponse([
+                'status' => false,
+                'message' => 'Rider not found.'
+            ], 404);
+        }
     }
-
 
     /**
      * Delete method
@@ -145,16 +191,30 @@ class RiderController extends AppController
      */
     public function delete($id = null)
     {
-        $this->viewBuilder()->disableAutoRender();
+        $this->disableAutoRender(); 
         $this->request->allowMethod(['post', 'delete']);
 
+        if (!$id) {
+            return $this->jsonResponse([
+                'status' => false,
+                'message' => 'Rider ID is required.'
+            ], 400);
+        }
+
         try {
-            $rider = $this->Rider->get($id);
+            $rider = $this->Riders->get($id);
+
+            if ($rider->is_deleted) {
+                return $this->jsonResponse([
+                    'status' => false,
+                    'message' => 'Rider already deleted.'
+                ], 410);
+            }
 
             $rider->is_deleted = true;
             $rider->deleted_on = FrozenTime::now();
 
-            if ($this->Rider->save($rider)) {
+            if ($this->Riders->save($rider)) {
                 return $this->jsonResponse([
                 'status' => true,
                 'message' => 'The rider has been deleted.',
