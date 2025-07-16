@@ -67,6 +67,35 @@ $routes->scope('/api', ['prefix' => 'Api'], function (RouteBuilder $builder) {
         'action' => 'delete',
         '_namespace' => 'App\Controller\Api',
     ])->setPass(['id']);
+
     
+     // Team routes
+    $builder->connect('/teams', [
+        'controller' => 'Team',
+        'action' => 'index',
+        '_namespace' => 'App\Controller\Api',
+    ]);
+    $builder->connect('/teams/view/:id', [
+        'controller' => 'Team',
+        'action' => 'view',
+        '_namespace' => 'App\Controller\Api',
+    ])->setPass(['id']);
+
+    $builder->connect('/teams/add', [
+        'controller' => 'Team',
+        'action' => 'add',
+        '_namespace' => 'App\Controller\Api',
+    ]);
+    $builder->connect('/teams/edit/:id', [
+        'controller' => 'Team',
+        'action' => 'edit',
+        '_namespace' => 'App\Controller\Api',
+    ])->setPass(['id']);
+
+    $builder->connect('/teams/delete/:id', [
+        'controller' => 'Team',
+        'action' => 'delete',
+        '_namespace' => 'App\Controller\Api',
+    ])->setPass(['id']);
     $builder->fallbacks(DashedRoute::class);
 });

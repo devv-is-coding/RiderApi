@@ -7,6 +7,10 @@ use App\Controller\AppController;
 use Cake\Datasource\Exception\RecordNotFoundException;
 use Cake\I18n\FrozenTime;
 use App\Model\Table\RidersTable;
+<<<<<<< HEAD
+=======
+use Cake\Http\Response;
+>>>>>>> 23c30ee (Added: DockerFile)
 use Cake\Http\Exception\NotFoundException;
 use Cake\Http\Exception\BadRequestException;
 
@@ -23,6 +27,7 @@ class RiderController extends AppController
      */
     protected RidersTable $Riders;
     public function initialize(): void
+<<<<<<< HEAD
     {
         parent::initialize();
 
@@ -32,13 +37,24 @@ class RiderController extends AppController
 
      public function index()
     {
+=======
+    {
+        parent::initialize();
+
+         $this->Riders = $this->fetchTable('Riders');
+         $this->loadComponent('Flash');
+    }
+
+    public function index()
+    {
+>>>>>>> 23c30ee (Added: DockerFile)
         $query = $this->Riders->find()->where(['is_deleted' => false]);
         $rider = $this->paginate($query);
 
         $this->set(compact('rider'));
     }
 
-    private function jsonResponse(array $data, int $status = 200): \Cake\Http\Response
+    private function jsonResponse(array $data, int $status = 200): Response
     {
         return $this->response
             ->withStatus($status)
@@ -177,7 +193,12 @@ class RiderController extends AppController
         } catch (RecordNotFoundException $e) {
             return $this->jsonResponse([
                 'status' => false,
+<<<<<<< HEAD
                 'message' => 'Rider not found.'
+=======
+                'message' => 'Rider not found.',
+                'errors' => $e->getMessage(),
+>>>>>>> 23c30ee (Added: DockerFile)
             ], 404);
         }
     }
@@ -212,8 +233,12 @@ class RiderController extends AppController
             }
 
             $rider->is_deleted = true;
-            $rider->deleted_on = FrozenTime::now();
+            $rider->deleted_on = new \DateTimeImmutable('now', new \DateTimeZone('Asia/Manila'));
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 23c30ee (Added: DockerFile)
             if ($this->Riders->save($rider)) {
                 return $this->jsonResponse([
                 'status' => true,

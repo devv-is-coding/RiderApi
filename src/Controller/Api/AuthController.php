@@ -90,9 +90,10 @@ class AuthController extends AppController
         $tokenEntity = $this->Tokens->newEntity([
             'user_id'    => $user->id,
             'token'      => $hashedToken,
-            'expires_at' => FrozenTime::now()->addDays(2), // Optional but good
             // 'ip_address' => $this->request->clientIp(),
+            'expires_at' => (new \DateTimeImmutable())->modify('+2 days')
         ]);
+
 
         $this->Tokens->saveOrFail($tokenEntity);
 
